@@ -17,17 +17,17 @@
 
 ## Скриншоты
 
-- [Создание общей задачи А](screenshots/01-parent.png)
-- [Создание подзадачи А1](screenshots/02-subtask-a1.png)
-- [Связь А с А1](screenshots/03-first-link.png)
-- [Создание подзадачи А2](screenshots/04-subtask-a2.png)
-- [Обе подзадачи в общей карточке](screenshots/05-two-subtasks.png)
-- [Задача Б об интерфейсе](screenshots/06-interface.png)
-- [Задача В о тестовых данных](screenshots/07-test-data.png)
-- [Настройка чек-листа](screenshots/08-checklist-edit.png)
-- [Сохранённый чек-лист из шести пунктов](screenshots/09-checklist-saved.png)
-- [Задача Г о сквозной проверке](screenshots/10-end-to-end.png)
-- [Сообщение о порядке работ](screenshots/11-work-order.png)
+- [Создание общей задачи А](screens/01-parent.png)
+- [Создание подзадачи А1](screens/02-subtask-a1.png)
+- [Связь А с А1](screens/03-first-link.png)
+- [Создание подзадачи А2](screens/04-subtask-a2.png)
+- [Обе подзадачи в общей карточке](screens/05-two-subtasks.png)
+- [Задача Б об интерфейсе](screens/06-interface.png)
+- [Задача В о тестовых данных](screens/07-test-data.png)
+- [Настройка чек-листа](screens/08-checklist-edit.png)
+- [Сохранённый чек-лист из шести пунктов](screens/09-checklist-saved.png)
+- [Задача Г о сквозной проверке](screens/10-end-to-end.png)
+- [Сообщение о порядке работ](screens/11-work-order.png)
 
 
 ## Материалы для сдачи

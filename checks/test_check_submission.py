@@ -41,10 +41,10 @@ class CheckSubmissionTests(unittest.TestCase):
         self.addCleanup(environment.stop)
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary_directory.name)
-        self.screenshots = self.root / checker.SCREENSHOTS_DIR
-        self.screenshots.mkdir(parents=True)
+        self.screens = self.root / checker.SCREENSHOTS_DIR
+        self.screens.mkdir(parents=True)
         for filename in checker.SCREENSHOT_NAMES:
-            (self.screenshots / filename).write_bytes(png())
+            (self.screens / filename).write_bytes(png())
         self.write_valid_report()
 
     def tearDown(self) -> None:
@@ -52,7 +52,7 @@ class CheckSubmissionTests(unittest.TestCase):
 
     def write_valid_report(self) -> None:
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in checker.SCREENSHOT_NAMES
         )
         (self.root / checker.REPORT_PATH).write_text(
@@ -76,12 +76,12 @@ class CheckSubmissionTests(unittest.TestCase):
 
     def write_valid_lesson_03_submission(self) -> None:
         requirements = checker.lesson_requirements("03")
-        screenshots = self.root / requirements.screenshots_dir
-        screenshots.mkdir(parents=True)
+        screens = self.root / requirements.screens_dir
+        screens.mkdir(parents=True)
         for filename in requirements.screenshot_names:
-            (screenshots / filename).write_bytes(png())
+            (screens / filename).write_bytes(png())
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in requirements.screenshot_names
         )
         (self.root / requirements.report_path).write_text(
@@ -100,12 +100,12 @@ class CheckSubmissionTests(unittest.TestCase):
 
     def write_valid_lesson_04_submission(self) -> None:
         requirements = checker.lesson_requirements("04")
-        screenshots = self.root / requirements.screenshots_dir
-        screenshots.mkdir(parents=True)
+        screens = self.root / requirements.screens_dir
+        screens.mkdir(parents=True)
         for filename in requirements.screenshot_names:
-            (screenshots / filename).write_bytes(png())
+            (screens / filename).write_bytes(png())
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in requirements.screenshot_names
         )
         (self.root / requirements.report_path).write_text(
@@ -142,18 +142,18 @@ class CheckSubmissionTests(unittest.TestCase):
     def test_missing_lesson_04_screenshot_is_rejected(self) -> None:
         self.write_valid_lesson_04_submission()
         requirements = checker.lesson_requirements("04")
-        (self.root / requirements.screenshots_dir / "08-project-plan.png").unlink()
+        (self.root / requirements.screens_dir / "08-project-plan.png").unlink()
         errors = checker.validate(self.root, "04")
         self.assertTrue(any("08-project-plan.png" in error for error in errors))
 
     def write_valid_lesson_05_submission(self) -> None:
         requirements = checker.lesson_requirements("05")
-        screenshots = self.root / requirements.screenshots_dir
-        screenshots.mkdir(parents=True)
+        screens = self.root / requirements.screens_dir
+        screens.mkdir(parents=True)
         for filename in requirements.screenshot_names:
-            (screenshots / filename).write_bytes(png())
+            (screens / filename).write_bytes(png())
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in requirements.screenshot_names
         )
         (self.root / requirements.report_path).write_text(
@@ -189,18 +189,18 @@ class CheckSubmissionTests(unittest.TestCase):
     def test_missing_lesson_05_screenshot_is_rejected(self) -> None:
         self.write_valid_lesson_05_submission()
         requirements = checker.lesson_requirements("05")
-        (self.root / requirements.screenshots_dir / "10-automation-process-bi.png").unlink()
+        (self.root / requirements.screens_dir / "10-automation-process-bi.png").unlink()
         errors = checker.validate(self.root, "05")
         self.assertTrue(any("10-automation-process-bi.png" in error for error in errors))
 
     def write_valid_lesson_06_submission(self) -> None:
         requirements = checker.lesson_requirements("06")
-        screenshots = self.root / requirements.screenshots_dir
-        screenshots.mkdir(parents=True)
+        screens = self.root / requirements.screens_dir
+        screens.mkdir(parents=True)
         for filename in requirements.screenshot_names:
-            (screenshots / filename).write_bytes(png())
+            (screens / filename).write_bytes(png())
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in requirements.screenshot_names
         )
         (self.root / requirements.report_path).write_text(
@@ -238,7 +238,7 @@ class CheckSubmissionTests(unittest.TestCase):
     def test_missing_lesson_06_screenshot_is_rejected(self) -> None:
         self.write_valid_lesson_06_submission()
         requirements = checker.lesson_requirements("06")
-        (self.root / requirements.screenshots_dir / "09-traceability.png").unlink()
+        (self.root / requirements.screens_dir / "09-traceability.png").unlink()
         errors = checker.validate(self.root, "06")
         self.assertTrue(any("09-traceability.png" in error for error in errors))
 
@@ -259,12 +259,12 @@ class CheckSubmissionTests(unittest.TestCase):
     def test_missing_lesson_03_screenshot_is_rejected(self) -> None:
         self.write_valid_lesson_03_submission()
         requirements = checker.lesson_requirements("03")
-        (self.root / requirements.screenshots_dir / "08-summary.png").unlink()
+        (self.root / requirements.screens_dir / "08-summary.png").unlink()
         errors = checker.validate(self.root, "03")
         self.assertTrue(any("08-summary.png" in error for error in errors))
 
     def test_empty_screenshot_is_rejected(self) -> None:
-        (self.screenshots / checker.SCREENSHOT_NAMES[0]).write_bytes(b"")
+        (self.screens / checker.SCREENSHOT_NAMES[0]).write_bytes(b"")
         self.assertTrue(any("пустой" in error for error in self.errors()))
 
     def test_placeholder_url_is_rejected(self) -> None:
@@ -282,7 +282,7 @@ class CheckSubmissionTests(unittest.TestCase):
         report = self.root / checker.REPORT_PATH
         report.write_text(
             report.read_text(encoding="utf-8").replace(
-                f"[Скриншот](screenshots/{checker.SCREENSHOT_NAMES[0]})",
+                f"[Скриншот](screens/{checker.SCREENSHOT_NAMES[0]})",
                 checker.SCREENSHOT_NAMES[0],
             ),
             encoding="utf-8",
@@ -290,11 +290,11 @@ class CheckSubmissionTests(unittest.TestCase):
         self.assertTrue(any("Markdown-ссылки" in error for error in self.errors()))
 
     def test_non_png_file_is_rejected(self) -> None:
-        (self.screenshots / checker.SCREENSHOT_NAMES[0]).write_bytes(b"not a PNG")
+        (self.screens / checker.SCREENSHOT_NAMES[0]).write_bytes(b"not a PNG")
         self.assertTrue(any("Некорректная структура PNG" in error for error in self.errors()))
 
     def test_truncated_png_is_rejected(self) -> None:
-        image = self.screenshots / checker.SCREENSHOT_NAMES[0]
+        image = self.screens / checker.SCREENSHOT_NAMES[0]
         image.write_bytes(image.read_bytes()[:24])
         self.assertTrue(any("Некорректная структура PNG" in error for error in self.errors()))
 
@@ -309,18 +309,18 @@ class CheckSubmissionTests(unittest.TestCase):
         )
         self.assertTrue(any("HTTPS-адрес" in error for error in self.errors()))
 
-    def test_short_readable_screenshots_pass(self) -> None:
+    def test_short_readable_screens_pass(self) -> None:
         for width, height in ((826, 319), (764, 321), (809, 253), (640, 200)):
             with self.subTest(width=width, height=height):
-                (self.screenshots / checker.SCREENSHOT_NAMES[0]).write_bytes(png(width, height))
+                (self.screens / checker.SCREENSHOT_NAMES[0]).write_bytes(png(width, height))
                 self.assertEqual(self.errors(), [])
 
     def test_too_short_screenshot_is_rejected(self) -> None:
-        (self.screenshots / checker.SCREENSHOT_NAMES[0]).write_bytes(png(826, 199))
+        (self.screens / checker.SCREENSHOT_NAMES[0]).write_bytes(png(826, 199))
         self.assertTrue(any("Недопустимый размер" in error for error in self.errors()))
 
     def test_small_dimensions_are_rejected(self) -> None:
-        (self.screenshots / checker.SCREENSHOT_NAMES[0]).write_bytes(png(639, 359))
+        (self.screens / checker.SCREENSHOT_NAMES[0]).write_bytes(png(639, 359))
         self.assertTrue(any("Недопустимый размер" in error for error in self.errors()))
 
     def test_non_github_repository_is_rejected(self) -> None:
@@ -339,13 +339,13 @@ class CheckSubmissionTests(unittest.TestCase):
             self.assertTrue(any("не совпадает" in error for error in self.errors()))
 
     def test_symlinked_screenshot_is_rejected(self) -> None:
-        image = self.screenshots / checker.SCREENSHOT_NAMES[0]
+        image = self.screens / checker.SCREENSHOT_NAMES[0]
         image.unlink()
         image.symlink_to(checker.SCREENSHOT_NAMES[1])
         self.assertTrue(any("символической ссылкой" in error for error in self.errors()))
 
     def test_oversized_screenshot_is_rejected(self) -> None:
-        image = self.screenshots / checker.SCREENSHOT_NAMES[0]
+        image = self.screens / checker.SCREENSHOT_NAMES[0]
         image.write_bytes(png() + b"x" * checker.MAX_IMAGE_SIZE)
         self.assertTrue(any("больше 10 MiB" in error for error in self.errors()))
 
@@ -362,12 +362,12 @@ class CheckSubmissionTests(unittest.TestCase):
 
     def write_valid_lesson_07_submission(self) -> None:
         requirements = checker.lesson_requirements("07")
-        screenshots = self.root / requirements.screenshots_dir
-        screenshots.mkdir(parents=True)
+        screens = self.root / requirements.screens_dir
+        screens.mkdir(parents=True)
         for filename in requirements.screenshot_names:
-            (screenshots / filename).write_bytes(png())
+            (screens / filename).write_bytes(png())
         links = "\n".join(
-            f"- [Скриншот](screenshots/{filename})"
+            f"- [Скриншот](screens/{filename})"
             for filename in requirements.screenshot_names
         )
         fields = "\n".join(
@@ -401,7 +401,7 @@ class CheckSubmissionTests(unittest.TestCase):
     def test_missing_lesson_07_screenshot_is_rejected(self) -> None:
         self.write_valid_lesson_07_submission()
         requirements = checker.lesson_requirements("07")
-        (self.root / requirements.screenshots_dir / "08-traceability.png").unlink()
+        (self.root / requirements.screens_dir / "08-traceability.png").unlink()
         self.assertTrue(any("08-traceability.png" in error for error in checker.validate(self.root, "07")))
 
 

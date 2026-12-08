@@ -16,20 +16,20 @@
 
 ## Скриншоты
 
-- [Учебная компания](screenshots/01-company.png)
-- [Текст запроса и границы](screenshots/02-request.png)
-- [Уточнение запроса](screenshots/03-clarification.png)
-- [Задача запуска](screenshots/04-launch-task.png)
-- [Итоговое сообщение](screenshots/05-summary.png)
-- [Связь CRM с проектом](screenshots/06-crm-link.png)
-- [Список задач](screenshots/07-list.png)
-- [Канбан проекта](screenshots/08-kanban.png)
-- [Календарь](screenshots/09-calendar.png)
-- [Диаграмма Ганта](screenshots/10-gantt.png)
-- [Бриф запуска](screenshots/11-brief.png)
-- [Настройки робота](screenshots/12-robot.png)
-- [Ограничение бизнес-процессов](screenshots/13-process-limit.png)
-- [Ограничение BI-отчёта](screenshots/14-bi-limit.png)
+- [Учебная компания](screens/01-company.png)
+- [Текст запроса и границы](screens/02-request.png)
+- [Уточнение запроса](screens/03-clarification.png)
+- [Задача запуска](screens/04-launch-task.png)
+- [Итоговое сообщение](screens/05-summary.png)
+- [Связь CRM с проектом](screens/06-crm-link.png)
+- [Список задач](screens/07-list.png)
+- [Канбан проекта](screens/08-kanban.png)
+- [Календарь](screens/09-calendar.png)
+- [Диаграмма Ганта](screens/10-gantt.png)
+- [Бриф запуска](screens/11-brief.png)
+- [Настройки робота](screens/12-robot.png)
+- [Ограничение бизнес-процессов](screens/13-process-limit.png)
+- [Ограничение BI-отчёта](screens/14-bi-limit.png)
 
 
 ## Материалы для сдачи

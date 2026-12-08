@@ -19,7 +19,7 @@ class LessonRequirements:
     """Неизменяемые требования к комплекту сдачи одного урока."""
 
     report_path: Path
-    screenshots_dir: Path
+    screens_dir: Path
     screenshot_names: tuple[str, ...]
     report_fields: tuple[str, ...]
 
@@ -50,7 +50,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "02":
         return LessonRequirements(
             report_path=Path("lesson_02/report.md"),
-            screenshots_dir=Path("lesson_02/screenshots"),
+            screens_dir=Path("lesson_02/screens"),
             screenshot_names=(
                 "01-project.png",
                 "02-task-reservation.png",
@@ -65,7 +65,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "03":
         return LessonRequirements(
             report_path=Path("lesson_03/report.md"),
-            screenshots_dir=Path("lesson_03/screenshots"),
+            screens_dir=Path("lesson_03/screens"),
             screenshot_names=(
                 "01-questions.png",
                 "02-answers.png",
@@ -81,7 +81,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "04":
         return LessonRequirements(
             report_path=Path("lesson_04/report.md"),
-            screenshots_dir=Path("lesson_04/screenshots"),
+            screens_dir=Path("lesson_04/screens"),
             screenshot_names=(
                 "01-parent.png",
                 "02-create-reservation.png",
@@ -107,7 +107,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "05":
         return LessonRequirements(
             report_path=Path("lesson_05/report.md"),
-            screenshots_dir=Path("lesson_05/screenshots"),
+            screens_dir=Path("lesson_05/screens"),
             screenshot_names=(
                 "01-crm-client.png",
                 "02-crm-request.png",
@@ -134,7 +134,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "06":
         return LessonRequirements(
             report_path=Path("lesson_06/report.md"),
-            screenshots_dir=Path("lesson_06/screenshots"),
+            screens_dir=Path("lesson_06/screens"),
             screenshot_names=(
                 "01-task-v.png",
                 "02-roles.png",
@@ -162,7 +162,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
     if lesson == "07":
         return LessonRequirements(
             report_path=Path("lesson_07/report.md"),
-            screenshots_dir=Path("lesson_07/screenshots"),
+            screens_dir=Path("lesson_07/screens"),
             screenshot_names=(
                 "01-task-g-context.png",
                 "02-route-roles.png",
@@ -191,7 +191,7 @@ def lesson_requirements(lesson: str) -> LessonRequirements:
 
 LESSON_02_REQUIREMENTS = lesson_requirements("02")
 REPORT_PATH = LESSON_02_REQUIREMENTS.report_path
-SCREENSHOTS_DIR = LESSON_02_REQUIREMENTS.screenshots_dir
+SCREENSHOTS_DIR = LESSON_02_REQUIREMENTS.screens_dir
 SCREENSHOT_NAMES = LESSON_02_REQUIREMENTS.screenshot_names
 REPORT_FIELDS = LESSON_02_REQUIREMENTS.report_fields
 
@@ -285,7 +285,7 @@ def validate_report(text: str, requirements: LessonRequirements, errors: list[st
 
 
 def has_screenshot_link(text: str, filename: str) -> bool:
-    escaped = re.escape(f"screenshots/{filename}")
+    escaped = re.escape(f"screens/{filename}")
     pattern = re.compile(rf"\[[^\]\n]+\]\(\s*<?{escaped}>?(?:\s+['\"][^'\"]*['\"])?\s*\)")
     return bool(pattern.search(text))
 
@@ -357,22 +357,22 @@ def is_valid_png(data: bytes) -> bool:
     return False
 
 
-def validate_screenshots(
+def validate_screens(
     root: Path, text: str | None, requirements: LessonRequirements, errors: list[str]
 ) -> None:
-    screenshots = root / requirements.screenshots_dir
-    if screenshots.is_symlink():
+    screens = root / requirements.screens_dir
+    if screens.is_symlink():
         errors.append(
             "Каталог скриншотов не должен быть символической ссылкой: "
-            f"{requirements.screenshots_dir}"
+            f"{requirements.screens_dir}"
         )
         return
-    if not screenshots.exists() or not screenshots.is_dir():
-        errors.append(f"Не найден каталог скриншотов: {requirements.screenshots_dir}")
+    if not screens.exists() or not screens.is_dir():
+        errors.append(f"Не найден каталог скриншотов: {requirements.screens_dir}")
         return
 
     for filename in requirements.screenshot_names:
-        relative_path = requirements.screenshots_dir / filename
+        relative_path = requirements.screens_dir / filename
         image = root / relative_path
         if text is not None and not has_screenshot_link(text, filename):
             errors.append(f"В отчёте нет Markdown-ссылки на {relative_path}.")
@@ -396,7 +396,7 @@ def validate(root: Path, lesson: str = "02") -> list[str]:
     text = read_report(report, requirements, errors)
     if text is not None:
         validate_report(text, requirements, errors)
-    validate_screenshots(root, text, requirements, errors)
+    validate_screens(root, text, requirements, errors)
     return errors
 
 
