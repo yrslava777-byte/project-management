@@ -55,7 +55,3 @@
 ### Слайд 7. Завершающий слайд
 
 ![Слайд 7. Завершающий слайд](screens/07-slide.png)
-
-## Исходный материал
-
-Предоставленная презентация сохранена без изменений: https://github.com/yrslava777-byte/project-management/blob/main/project/%D0%A3%D0%BE%D0%BB%D1%82%20%D0%94%D0%B8%D1%81%D0%BD%D0%B5%D0%B9.pptx
