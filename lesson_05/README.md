@@ -32,5 +32,3 @@
 - [Источник требований №6](https://b24-3p9tb1.bitrix24.ru/workgroups/group/2/tasks/task/view/6/)
 - [План практики 4](https://b24-3p9tb1.bitrix24.ru/workgroups/group/2/tasks/task/view/10/)
 - [Бриф запуска](https://b24-3p9tb1.bitrix24.ru/doc/xP3v0m8ABeeGy7TtBugE/edit)
-
-Карточки требуют входа в учебный портал. Для просмотра отчёта и скриншотов вход в Битрикс24 не нужен.
